@@ -277,6 +277,7 @@ dialog .big{color:var(--red);margin:34px 0 48px}
 .gr{grid-template-columns:minmax(0,1fr)}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.tiles a:first-child{grid-column:1/-1}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <symbol id="sp" viewBox="0 0 48 48"><path d="M24 3C20 12 5 18 5 29c0 9 11 11 16 5-.5 5-2 8-6 11h18c-4-3-5.500-6-6-11 5 6 16 4 16-5C43 18 28 12 24 3z"/></symbol>
@@ -296,8 +297,8 @@ dialog .big{color:var(--red);margin:34px 0 48px}
 
 <div class="mqw"><div class="mq"><div id="mq"><ul><li>Video editing</li><li>UI/UX design</li><li>Web design</li><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Python</li><li>Photo editing</li><li>AI video</li></ul></div></div></div>
 
-<section class="work" id="work"><div class="in"><h2 class="script" data-r="left">The work</h2><p class="sub" data-r="up">Two records, ten tracks. Pick a side and press play.</p>
-<article class="rec" data-r="up"><img src="assets/mabini.jpg" alt=""><div class="alb" data-r="left"><div class="h"><img src="assets/record.webp" width="1182" height="828" alt=""><div class="slv"><h3>web<br>designs</h3><p>For things you click.</p></div></div></div><div class="say2"><p>Landing pages, online stores, and booking and ordering systems.</p><button class="btn" data-open="web">Open it up</button></div></article>
+<section class="work" id="work"><div class="in"><h2 class="script" data-r="left">The work</h2><p class="sub" data-r="up">Two records, eleven tracks. Pick a side and press play.</p>
+<article class="rec" data-r="up"><img src="assets/mabini.jpg" alt=""><div class="alb" data-r="left"><div class="h"><img src="assets/record.webp" width="1182" height="828" alt=""><div class="slv"><h3>web<br>designs</h3><p>For things you click.</p></div></div></div><div class="say2"><p>My capstone, landing pages, online stores, and booking and ordering systems.</p><button class="btn" data-open="web">Open it up</button></div></article>
 <article class="rec" data-r="up"><img src="assets/silverdome.jpg" alt=""><div class="alb" data-r="left"><div class="h"><img src="assets/record.webp" width="1182" height="828" alt=""><div class="slv"><h3>video<br>edits</h3><p>For things you watch.</p></div></div></div><div class="say2"><p>Long-form stories, vertical shorts and a sing-along for kids.</p><button class="btn" data-open="vid">Press play</button></div></article>
 </div></section>
 
@@ -336,6 +337,7 @@ dialog .big{color:var(--red);margin:34px 0 48px}
 {
 // To add a project or video, add a line here: [image, title, details, link]
 const web=[
+['smartassess','Smart Assess','Capstone team project · Property document and land transfer system · PHP, MySQL, AI document scanning','https://smartassess-mabini.com/'],
 ['mabini','Discover Mabini','Landing page · HTML, CSS, JavaScript','https://landing-page-v3wa.vercel.app/'],
 ['christmas','Christmas Decor Store','E-commerce · HTML, CSS, JavaScript','https://e-commerce-8qkp.vercel.app/'],
 ['movieticket','MovieTicket','Cinema booking system · Python, JavaScript, CSS','https://cinema-booking-2-2pqo.onrender.com/'],
@@ -356,7 +358,7 @@ const $=i=>document.getElementById(i);
 const tile=([i,t,d,u,c=''])=>`<a class="${c}" href="${u}" target="_blank" rel="noopener"><span class="th"><img src="assets/${i}.jpg" alt="" loading="lazy"></span><b>${t}</b><span>${d}</span></a>`;
 $('gw').innerHTML=web.map(tile).join('');
 $('gv').innerHTML=vid.map(tile).join('');
-$('tiles').innerHTML=web.slice(1).map(([i,t,,u])=>`<a class="hv" data-r="pop" href="${u}" target="_blank" rel="noopener"><img src="assets/${i}.jpg" alt="">${t}</a>`).join('');
+$('tiles').innerHTML=web.filter(w=>w[0]!=='mabini').map(([i,t,,u])=>`<a class="hv" data-r="pop" href="${u}" target="_blank" rel="noopener"><img src="assets/${i}.jpg" alt="">${t}</a>`).join('');
 $('deck').innerHTML=aces.map(([s,t,d,l])=>{const c=`<span class="c" aria-hidden="true">A<svg><use href="#${s}"/></svg></span>`;return `<button class="card hv" data-r="up" aria-pressed="false"><span><span class="f ff">${c+c}<span class="ft"><svg class="s" aria-hidden="true"><use href="#${s}"/></svg><b>${t}</b><hr><i>${d}</i></span><em>${matchMedia('(hover:hover)').matches?'Hover or click to flip':'Tap to flip'}</em></span><span class="f bk"><b>${t}</b><hr>${l.map(x=>`<i>${x}</i>`).join('')}</span></span></button>`}).join('');
 $('tex').innerHTML=('<p>'+'Video editor · UI/UX designer · Web designer · Creative designer · '.repeat(40)+'</p>').repeat(4);
 const ul=$('mq').firstElementChild;
